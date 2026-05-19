@@ -1,0 +1,425 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 400px;
+  background-color: white;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+}
+
+.sidebar-header {
+  padding: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f9fafb;
+}
+
+.sidebar-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.sidebar-footer {
+  padding: 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f9fafb;
+}
+
+.print-btn {
+  width: 100%;
+  max-width: 320px;
+  background-color: #662a5c;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  box-shadow: 0 10px 20px rgba(102, 42, 92, 0.16);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.print-btn:hover,
+.print-btn:focus {
+  background-color: #7e396f;
+  transform: translateY(-1px);
+}
+
+.form-container {
+  padding: 24px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.submit-error {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.form-row.work-report .form-group:first-child {
+  flex: 1.7; /* make Work Location wider than Reporting Manager */
+}
+.form-row.work-report .form-group:last-child {
+  flex: 1;
+}
+
+.form-row.hours-stipend-leave {
+  gap: 12px;
+}
+.form-row.hours-stipend-leave .form-group {
+  flex: 1; /* equal widths for working hours, stipend, leave days */
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-bottom: 20px; /* reserve space for error text to avoid shifting */
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Reserve enough vertical space for labels so inputs align across columns */
+.form-group label {
+  min-height: 40px;
+  line-height: 1.1;
+  align-items: flex-start;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #374151;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #20B2AA;
+  box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  display: block;
+  padding-left: 12px; /* align with input inner padding */
+  box-sizing: border-box;
+  min-height: 18px;
+}
+
+.form-group.has-error input,
+.form-group.has-error textarea {
+  border-color: #ef4444;
+}
+
+/* remove special absolute spacing; errors now flow naturally */
+.form-group.has-error {
+  padding-bottom: 0;
+}
+
+/* Preview Styles */
+.preview-container {
+  flex-grow: 1;
+  background-color: #e5e7eb;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.preview-scroll-area {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.document-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.pdf-export-mode {
+  gap: 0 !important;
+}
+
+.pdf-export-mode .document-page {
+  box-shadow: none !important;
+  margin: 0 !important;
+  min-height: auto !important;
+  height: 296mm !important;
+  overflow: hidden !important;
+}
+
+.pdf-export-mode .page-break {
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.document-page {
+  background-color: white;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0mm 25mm 5mm 25mm;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #000;
+  font-family: Arial, sans-serif; /* Professional fonts for print */
+  font-size: 12pt;
+  line-height: 1.7;
+}
+
+.document-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/Watermark.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 60%;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.document-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.document-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0px;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-container h1 {
+  font-size: 24pt;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #000;
+}
+
+.document-divider {
+  border-top: 3px solid #800020; /* Burgundy/Maroon color from the image */
+  margin: -10px 0 10px 0;
+}
+
+.document-title {
+  text-align: center;
+  font-size: 16pt;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 30px;
+}
+
+.document-meta {
+  margin-bottom: 20px;
+}
+
+.document-meta p {
+  margin-bottom: 5px;
+}
+
+.greeting {
+  margin-bottom: 20px;
+}
+
+.clauses-list {
+  padding-left: 20px;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.clauses-list li {
+  margin-bottom: 15px;
+}
+
+.annexure-intro {
+  margin-bottom: 20px;
+}
+
+.salary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+}
+
+.salary-table th,
+.salary-table td {
+  border: 1px solid #000;
+  padding: 10px;
+  text-align: left;
+}
+
+.salary-table th {
+  background-color: #f9fafb;
+  font-weight: bold;
+}
+
+.gross-row td {
+  background-color: #f3f4f6;
+}
+
+.signature-section {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+}
+
+.company-signature,
+.employee-signature {
+  width: 45%;
+}
+
+.signature-line-box {
+  height: 60px;
+}
+
+.document-footer-spacer {
+  flex-grow: 1;
+}
+
+.document-footer {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.footer-line {
+  border-top: 2px solid #800020;
+  margin-bottom: 10px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  color: #555;
+}
+
+.footer-address,
+.footer-email {
+  display: flex;
+  align-items: center;
+}
+
+/* Print Settings */
+@media print {
+  body {
+    background-color: white;
+  }
+  .app-container {
+    height: auto;
+    overflow: visible;
+  }
+  .sidebar {
+    display: none;
+  }
+  .preview-container {
+    padding: 0;
+    background-color: transparent;
+    display: block;
+  }
+  .preview-scroll-area {
+    gap: 0;
+  }
+  .document-paper {
+    gap: 0;
+  }
+  .document-page {
+    box-shadow: none;
+    margin: 0;
+    padding: 0mm 20mm 5mm 20mm; /* Adjust for actual print margins */
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+}
